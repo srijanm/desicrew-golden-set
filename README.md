@@ -26,6 +26,12 @@ The site tells search engines not to index it (robots.txt and a meta tag).
 ## Mock only
 Other people's marks are invented. Nothing is saved or sent.
 
-## Build status
-- Done: the two tasks and their reveals.
-- Next: prologue, why screen, payoff, name screen, stand-in twentieth-year page.
+## The journey
+Prologue (kit photos, leadership mock only) > why > two tasks with reveals > payoff > name > stand-in twentieth-year page.
+Add `?from=kit` to the address to skip the prologue, as a recipient holding the real kit would.
+
+## Still placeholders
+- All five images (three kit shots, the hand, the road).
+- The DesiCrew wordmark and the "20" (swap for the real logo files).
+- The trivia lines.
+- The twentieth-year page, apart from the golden set section.

@@ -16,34 +16,71 @@ import '../styles/global.css';
   </head>
   <body>
     <main class="phone">
-      <!-- Temporary opening screen. The prologue and the why screen replace this. -->
-      <section class="screen on" id="start">
-        <div class="build-note">Build step 1 · tasks and reveals</div>
-        <h1>Come make a golden set with us.</h1>
-        <p>Two small tasks, about a minute. There are no wrong answers.</p>
-        <button class="btn block" id="begin">Start</button>
+      <!-- 0. Prologue. Leadership mock only: a recipient holding the kit starts at "why" (add ?from=kit to the address). -->
+      <section class="screen scrolls on" id="prologue">
+        <div class="pro-track">
+          <div class="pro-sticky">
+            <img class="pro-img" id="pro-closed" src="/placeholders/kit-1-closed.svg" alt="A closed navy box" />
+            <img class="pro-img" id="pro-open" src="/placeholders/kit-2-open.svg" alt="The box open, showing a glass container of sand and a processor chip" />
+            <span class="ph-flag">PLACEHOLDER IMAGE</span>
+            <p class="pro-caption" id="cap-closed">A box arrives.</p>
+            <p class="pro-caption" id="cap-open">Inside: sand, and a chip.</p>
+            <div class="scroll-hint" id="scroll-hint"><span></span>Scroll</div>
+          </div>
+        </div>
+
+        <div class="pro-card-wrap">
+          <div class="mono-label">The card inside the lid</div>
+          <article class="pro-card">
+            <p>This is sand. Every computer chip starts out as this. On its own, sand doesn’t think. But through the miracles of technology, we taught it to be intelligent.</p>
+            <p>For two decades, we’ve been a source of ground truth for enterprises by deploying intelligence. This year, for the first time, we’re making a golden set of our own.</p>
+            <p class="strong">Come make it with us. Hold your phone to the dot.</p>
+            <footer><span class="wordmark">DesiCrew</span><span>Twenty years of ground truth</span></footer>
+          </article>
+        </div>
+
+        <div class="pro-tap">
+          <div class="pro-tap-img">
+            <img src="/placeholders/kit-3-phone.svg" alt="A phone held to the dot on the base of the kit" />
+            <span class="ph-flag">PLACEHOLDER IMAGE</span>
+          </div>
+          <p class="pro-tap-line">Hold your phone to the dot.</p>
+          <button class="btn block" id="begin">Begin</button>
+        </div>
       </section>
 
-      <!-- The annotation tool, reused for every task. -->
+      <!-- 1. Why -->
+      <section class="screen scrolls" id="why">
+        <div class="why-body">
+          <div class="brandline"><span class="wordmark">DesiCrew</span><span class="mono-label">The Golden Set</span></div>
+          <h1>Come make a <em>golden set</em> with us.</h1>
+          <p>The chip in your kit used to be sand. Somewhere along the way, people taught it what’s true.</p>
+          <p>That’s what we do. For two decades, companies have counted on us for ground truth: the answers their systems get checked against.</p>
+          <p>We’ve never made a set of our own. This year we are, with people like you who held us to high standards.</p>
+        </div>
+        <div class="why-foot">
+          <p class="small">Two small tasks, about a minute. There are no wrong answers.</p>
+          <button class="btn block" id="start-tasks">Start</button>
+        </div>
+      </section>
+
+      <!-- 2 and 3. The annotation tool, reused for every task. -->
       <section class="screen" id="tool" data-state="working">
         <header class="tool-top">
           <span><span class="dot"></span><span id="item-code"></span></span>
           <span id="status-tag">unreviewed</span>
         </header>
-
         <div id="tool-scroll">
           <div class="task-head">
             <div id="kicker"></div>
             <div id="instruction"></div>
             <div id="helper"></div>
           </div>
-
           <div id="stage">
             <img id="stage-img" alt="" draggable="false" />
             <svg id="stage-svg" viewBox="0 0 800 1000" preserveAspectRatio="none"></svg>
-            <span id="placeholder-flag" hidden>PLACEHOLDER IMAGE</span>
+            <span id="placeholder-flag" class="ph-flag" hidden>PLACEHOLDER IMAGE</span>
           </div>
-
           <div id="work-controls">
             <div class="tool-row">
               <span class="tool-icon" id="tool-box" title="Box">
@@ -64,7 +101,6 @@ import '../styles/global.css';
               <button class="btn" id="done">Done</button>
             </div>
           </div>
-
           <div id="reveal" hidden>
             <div id="reveal-stat"></div>
             <h2 id="reveal-heading"></h2>
@@ -76,33 +112,77 @@ import '../styles/global.css';
         </div>
       </section>
 
-      <!-- Temporary closing screen. The payoff, name and twentieth-year page replace this. -->
-      <section class="screen" id="end">
-        <div class="build-note">End of build step 1</div>
-        <h2>Both tasks done.</h2>
-        <p>The payoff, the name screen and the twentieth-year page come next.</p>
-        <button class="btn ghost block" id="again">Run it again</button>
+      <!-- 4. The payoff -->
+      <section class="screen scrolls" id="payoff">
+        <div class="beat">
+          <div class="mono-label">01</div>
+          <h2>That is how a golden set is made.</h2>
+          <p>Several people mark the same thing. What they agree on is kept, and it becomes the standard a machine is checked against.</p>
+        </div>
+        <div class="beat">
+          <div class="mono-label">02</div>
+          <h2>The same thing sits under a field on an insurance policy, a total on an invoice, a dish on a menu.</h2>
+          <p>Before any system can rely on an answer, someone has to decide what’s right.</p>
+        </div>
+        <div class="beat">
+          <div class="mono-label">03</div>
+          <h2>That decision has a name: <em>ground truth.</em></h2>
+          <p>The phrase comes from mapping. A satellite guesses what’s down there. Someone standing on the ground confirms it.</p>
+          <p class="claim">It’s what we’ve done for twenty years.</p>
+        </div>
+        <div class="beat last">
+          <p class="closing">The next time an AI gets something right, remember that a person got it right first.</p>
+          <button class="btn block" id="to-name">Add your name</button>
+        </div>
+      </section>
+
+      <!-- 5. The name -->
+      <section class="screen scrolls" id="name">
+        <form class="name-body" id="name-form" autocomplete="off">
+          <div class="mono-label">Twentieth-year golden set</div>
+          <h2>Put your name to it.</h2>
+          <p>Your two tasks are now part of our twentieth-year golden set. Add your name and it goes beside them.</p>
+          <p class="thanks">Thank you for supporting our journey seeking the ground truth for the past two decades.</p>
+          <label for="name-input">Your name</label>
+          <input id="name-input" name="name" type="text" maxlength="40" enterkeyhint="done" />
+          <button class="btn block" type="submit">Add my name</button>
+          <button class="link" type="button" id="anonymous">Stay anonymous</button>
+        </form>
+      </section>
+
+      <!-- 6. Stand-in for the twentieth-year page on desicrew.in -->
+      <section class="screen scrolls" id="year">
+        <header class="year-top"><span class="wordmark">DesiCrew</span><span class="mono-label">desicrew.in / twenty</span></header>
+        <div class="year-hero">
+          <div class="twenty">20</div>
+          <h2>Twenty years of ground truth.</h2>
+        </div>
+        <div class="year-sketch">
+          <div class="mono-label">Stand-in · the rest of this page is being designed</div>
+          <div class="sk tall">The film</div>
+          <div class="sk">20 × 20</div>
+        </div>
+        <div id="set">
+          <div class="banner" id="banner"></div>
+          <div class="mono-label">The golden set · 20 items</div>
+          <h3>Made in our twentieth year, with the people who held us to high standards.</h3>
+          <div class="tiles" id="tiles"></div>
+          <p class="mock-note">Mock: other people’s marks are invented and nothing is saved.</p>
+          <button class="btn ghost block" id="again">Run it again</button>
+        </div>
       </section>
     </main>
 
+    <aside class="desk-note">
+      <div class="mono-label">Leadership mock</div>
+      <h2>Try it on your own phone.</h2>
+      <div id="qr"></div>
+      <p>Scan to open this page. The tasks are made for a thumb.</p>
+    </aside>
+
     <script>
-      import { TASKS } from '../data/tasks';
-      import { runTask } from '../lib/annotator';
-
-      const show = (id: string) => {
-        document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('on', s.id === id));
-      };
-
-      async function run() {
-        show('tool');
-        for (let i = 0; i < TASKS.length; i++) {
-          await runTask(TASKS[i], i, TASKS.length);
-        }
-        show('end');
-      }
-
-      document.getElementById('begin')!.addEventListener('click', run);
-      document.getElementById('again')!.addEventListener('click', run);
+      import { boot } from '../lib/app';
+      boot();
     </script>
   </body>
 </html>
