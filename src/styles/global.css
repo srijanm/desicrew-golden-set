@@ -191,9 +191,17 @@ em { font-style: italic; background: linear-gradient(90deg, var(--teal), var(--c
 
 /* ---------- 0. prologue ---------- */
 .pro-track { height: 260cqh; flex: none; }
-.pro-sticky { position: sticky; top: 0; height: 100cqh; overflow: hidden; background: #0c1630; }
-.pro-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; will-change: opacity, transform; }
-.pro-sticky::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 46%; background: linear-gradient(transparent, rgba(1, 18, 47, 0.78)); pointer-events: none; }
+/* The kit photos are 4:5 and shown whole. Behind them sits the same photo, blurred and enlarged, so the edges match and they read edge to edge. */
+.pro-sticky { position: sticky; top: 0; height: 100cqh; overflow: hidden; background: #151c2e; }
+.pro-sticky::before {
+  content: ''; position: absolute; inset: -12%; z-index: 0;
+  background: url('/img/kit-1-closed.jpg') center / cover no-repeat;
+  filter: blur(28px) brightness(0.8); transform: scale(1.1);
+}
+.pro-img { z-index: 1; }
+/* The photo keeps its own 4:5 box (125cqw tall), centred a little above the middle, so the edge fade lands on the photo itself. */
+.pro-img { position: absolute; left: 0; top: -8cqh; bottom: 0; margin: auto 0; width: 100%; height: 125cqw; object-fit: cover; will-change: opacity, transform; -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent); }
+.pro-sticky::after { content: ''; position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 46%; background: linear-gradient(transparent, rgba(1, 18, 47, 0.78)); pointer-events: none; }
 #pro-open { opacity: 0; }
 .pro-caption {
   position: absolute; left: 24px; right: 24px; bottom: 96px; z-index: 2;
@@ -205,7 +213,13 @@ em { font-style: italic; background: linear-gradient(90deg, var(--teal), var(--c
   position: absolute; left: 0; right: 0; bottom: 34px; z-index: 2; text-align: center;
   font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
 }
-.scroll-hint span { display: block; width: 1px; height: 22px; margin: 0 auto 8px; background: var(--lime); animation: nudge 1.6s ease-in-out infinite; }
+.scroll-hint span, .scroll-cue span { display: block; width: 1px; height: 22px; margin: 0 auto 8px; background: var(--lime); animation: nudge 1.6s ease-in-out infinite; }
+.scroll-cue {
+  position: absolute; left: 0; right: 0; bottom: 22px; z-index: 30; text-align: center; pointer-events: none;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+  text-shadow: 0 1px 12px rgba(1, 18, 47, 0.9); opacity: 0; transition: opacity 0.4s ease;
+}
+.scroll-cue.on { opacity: 1; }
 @keyframes nudge { 0%, 100% { transform: translateY(-4px); opacity: 0.4; } 50% { transform: translateY(4px); opacity: 1; } }
 
 .pro-card-wrap { flex: none; padding: 56px 20px 40px; background: var(--navy-deep); display: flex; flex-direction: column; gap: 14px; }
@@ -230,7 +244,7 @@ em { font-style: italic; background: linear-gradient(90deg, var(--teal), var(--c
 .why-body h1 { font-size: 40px; line-height: 1.04; font-weight: 700; margin-bottom: 6px; }
 .why-body p { font-size: 17px; color: #dbe5f5; }
 .why-foot { margin-top: auto; padding: 18px 24px 26px; display: flex; flex-direction: column; gap: 14px; }
-.small { font-size: 14px; color: var(--muted); }
+.tasks-line { font-size: 19px; font-weight: 500; color: var(--ink); line-height: 1.35; }
 
 /* ---------- 4. payoff ---------- */
 #payoff { background: var(--navy); scroll-snap-type: y proximity; padding-top: var(--safe-top); }

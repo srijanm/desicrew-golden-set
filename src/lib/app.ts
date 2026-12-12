@@ -15,6 +15,21 @@ function show(id: string) {
     s.classList.toggle('on', on);
     if (on) s.scrollTop = 0;
   });
+  document.querySelectorAll('.scroll-cue').forEach((c) => c.classList.remove('on'));
+}
+
+/* ---------- scroll cue: a nudge on screens that go on below the fold; it fades once the person scrolls ---------- */
+function scrollCue(screenId: string) {
+  const screen = $('#' + screenId);
+  const cue = $('#cue-' + screenId);
+  let base = 0;
+  screen.addEventListener('scroll', () => {
+    if (Math.abs(screen.scrollTop - base) > 40) cue.classList.remove('on');
+  }, { passive: true });
+  return () => {
+    base = screen.scrollTop;
+    cue.classList.add('on');
+  };
 }
 
 /* ---------- prologue: the box opens as the person scrolls ---------- */
@@ -95,6 +110,8 @@ export function boot() {
   let results: TaskResult[] = [];
   prologue();
   payoff();
+  const cuePayoff = scrollCue('payoff');
+  const cueYear = scrollCue('year');
 
   const startTasks = async () => {
     results = [];
@@ -102,6 +119,7 @@ export function boot() {
     for (let i = 0; i < TASKS.length; i++) results.push(await runTask(TASKS[i], i, TASKS.length));
     document.querySelectorAll('#payoff .beat').forEach((b) => b.classList.remove('in'));
     show('payoff');
+    cuePayoff();
   };
 
   const finish = (name: string | null) => {
@@ -111,6 +129,7 @@ export function boot() {
     requestAnimationFrame(() => {
       const screen = $('#year');
       screen.scrollTop = $('#set').offsetTop - 12;
+      cueYear();
     });
   };
 
