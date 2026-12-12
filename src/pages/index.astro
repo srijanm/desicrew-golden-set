@@ -1,0 +1,108 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/700.css';
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#021d49" />
+    <title>The Golden Set · DesiCrew</title>
+  </head>
+  <body>
+    <main class="phone">
+      <!-- Temporary opening screen. The prologue and the why screen replace this. -->
+      <section class="screen on" id="start">
+        <div class="build-note">Build step 1 · tasks and reveals</div>
+        <h1>Come make a golden set with us.</h1>
+        <p>Two small tasks, about a minute. There are no wrong answers.</p>
+        <button class="btn block" id="begin">Start</button>
+      </section>
+
+      <!-- The annotation tool, reused for every task. -->
+      <section class="screen" id="tool" data-state="working">
+        <header class="tool-top">
+          <span><span class="dot"></span><span id="item-code"></span></span>
+          <span id="status-tag">unreviewed</span>
+        </header>
+
+        <div id="tool-scroll">
+          <div class="task-head">
+            <div id="kicker"></div>
+            <div id="instruction"></div>
+            <div id="helper"></div>
+          </div>
+
+          <div id="stage">
+            <img id="stage-img" alt="" draggable="false" />
+            <svg id="stage-svg" viewBox="0 0 800 1000" preserveAspectRatio="none"></svg>
+            <span id="placeholder-flag" hidden>PLACEHOLDER IMAGE</span>
+          </div>
+
+          <div id="work-controls">
+            <div class="tool-row">
+              <span class="tool-icon" id="tool-box" title="Box">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="3.5" width="11" height="9" rx="1"></rect></svg>
+              </span>
+              <span class="tool-icon" id="tool-point" title="Point">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="2.4"></circle><path d="M8 1.5v3M8 11.5v3M1.5 8h3M11.5 8h3"></path></svg>
+              </span>
+              <span class="tool-icon" title="Line">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 12.5l4-6 3 3 4-6"></path></svg>
+              </span>
+              <span id="class-chip"></span>
+              <span id="readout"></span>
+            </div>
+            <ul id="mark-list"></ul>
+            <div class="work-buttons">
+              <button class="btn ghost" id="undo">Undo</button>
+              <button class="btn" id="done">Done</button>
+            </div>
+          </div>
+
+          <div id="reveal" hidden>
+            <div id="reveal-stat"></div>
+            <h2 id="reveal-heading"></h2>
+            <p id="reveal-line"></p>
+            <p id="reveal-second"></p>
+            <p id="reveal-trivia"></p>
+            <button class="btn block" id="next">Next</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Temporary closing screen. The payoff, name and twentieth-year page replace this. -->
+      <section class="screen" id="end">
+        <div class="build-note">End of build step 1</div>
+        <h2>Both tasks done.</h2>
+        <p>The payoff, the name screen and the twentieth-year page come next.</p>
+        <button class="btn ghost block" id="again">Run it again</button>
+      </section>
+    </main>
+
+    <script>
+      import { TASKS } from '../data/tasks';
+      import { runTask } from '../lib/annotator';
+
+      const show = (id: string) => {
+        document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('on', s.id === id));
+      };
+
+      async function run() {
+        show('tool');
+        for (let i = 0; i < TASKS.length; i++) {
+          await runTask(TASKS[i], i, TASKS.length);
+        }
+        show('end');
+      }
+
+      document.getElementById('begin')!.addEventListener('click', run);
+      document.getElementById('again')!.addEventListener('click', run);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <!-- PLACEHOLDER: drawn stand-in for the photo of the road outside a DesiCrew centre -->
+  <rect width="800" height="1000" fill="#cfe3ee"/>
+  <!-- buildings -->
+  <rect x="0" y="120" width="230" height="260" fill="#e9dcc4"/>
+  <rect x="230" y="170" width="200" height="210" fill="#d7c3a1"/>
+  <rect x="430" y="100" width="190" height="280" fill="#efe6d2"/>
+  <rect x="620" y="190" width="180" height="190" fill="#dccbab"/>
+  <g fill="#8fa9b8">
+    <rect x="30" y="160" width="46" height="50"/><rect x="100" y="160" width="46" height="50"/><rect x="30" y="240" width="46" height="50"/><rect x="100" y="240" width="46" height="50"/>
+    <rect x="460" y="140" width="40" height="46"/><rect x="530" y="140" width="40" height="46"/><rect x="460" y="220" width="40" height="46"/><rect x="530" y="220" width="40" height="46"/>
+  </g>
+  <rect x="250" y="250" width="160" height="34" fill="#16386f"/>
+  <!-- trees -->
+  <circle cx="700" cy="250" r="70" fill="#5f9a6b"/><rect x="692" y="300" width="16" height="90" fill="#6b5137"/>
+  <!-- road -->
+  <polygon points="0,380 800,380 800,1000 0,1000" fill="#6f7479"/>
+  <polygon points="0,380 800,380 800,410 0,410" fill="#8a8f93"/>
+  <g fill="#e8e3d2">
+    <rect x="392" y="440" width="16" height="70"/><rect x="390" y="580" width="20" height="90"/><rect x="388" y="760" width="24" height="120"/>
+  </g>
+  <!-- car, partly hidden behind the bus -->
+  <g>
+    <rect x="520" y="452" width="150" height="74" rx="18" fill="#b33a3a"/>
+    <rect x="548" y="430" width="96" height="44" rx="14" fill="#c95050"/>
+    <rect x="596" y="438" width="40" height="28" rx="6" fill="#cfe3ee"/>
+    <circle cx="636" cy="528" r="16" fill="#22262b"/>
+  </g>
+  <!-- bus -->
+  <g>
+    <rect x="250" y="300" width="300" height="320" rx="22" fill="#2f7d5b"/>
+    <rect x="270" y="330" width="260" height="110" rx="10" fill="#cfe3ee"/>
+    <rect x="270" y="460" width="260" height="20" fill="#f1d36b"/>
+    <rect x="290" y="560" width="60" height="26" rx="6" fill="#f6efc9"/><rect x="450" y="560" width="60" height="26" rx="6" fill="#f6efc9"/>
+    <rect x="276" y="612" width="50" height="22" rx="6" fill="#22262b"/><rect x="474" y="612" width="50" height="22" rx="6" fill="#22262b"/>
+  </g>
+  <!-- auto-rickshaw -->
+  <g>
+    <path d="M100 600 Q100 520 170 520 Q250 520 252 600 L252 690 L100 690 Z" fill="#e7b62c"/>
+    <path d="M108 596 Q110 532 170 532 Q240 532 244 596 Z" fill="#23272c"/>
+    <rect x="120" y="560" width="110" height="40" rx="6" fill="#cfe3ee"/>
+    <circle cx="176" cy="700" r="18" fill="#22262b"/>
+    <rect x="96" y="660" width="160" height="16" fill="#1f8a4c"/>
+  </g>
+  <!-- two-wheeler 1 -->
+  <g>
+    <rect x="466" y="760" width="40" height="110" rx="16" fill="#1c4f9c"/>
+    <circle cx="486" cy="728" r="26" fill="#f0f0f0"/>
+    <rect x="452" y="748" width="68" height="60" rx="20" fill="#d06a2f"/>
+    <rect x="474" y="850" width="24" height="34" rx="8" fill="#22262b"/>
+    <rect x="440" y="770" width="92" height="10" rx="5" fill="#22262b"/>
+  </g>
+  <!-- two-wheeler 2 -->
+  <g>
+    <rect x="652" y="690" width="34" height="96" rx="14" fill="#8a2f6b"/>
+    <circle cx="669" cy="662" r="22" fill="#2b2f36"/>
+    <rect x="640" y="678" width="58" height="52" rx="18" fill="#3f8fbf"/>
+    <rect x="659" y="770" width="20" height="30" rx="7" fill="#22262b"/>
+    <rect x="630" y="698" width="78" height="9" rx="4" fill="#22262b"/>
+  </g>
+  <text x="400" y="975" text-anchor="middle" font-family="monospace" font-size="24" fill="#ffffff" opacity=".7">PLACEHOLDER IMAGE</text>
+</svg>
