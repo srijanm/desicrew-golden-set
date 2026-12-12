@@ -168,8 +168,8 @@ em { font-style: italic; background: linear-gradient(90deg, var(--teal), var(--c
 
 /* ---------- 0. prologue ---------- */
 .pro-track { height: 260cqh; flex: none; }
-.pro-sticky { position: sticky; top: 0; height: 100cqh; overflow: hidden; background: #051838; }
-.pro-img { position: absolute; left: 0; right: 0; top: 6cqh; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; will-change: opacity, transform; -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
+.pro-sticky { position: sticky; top: 0; height: 100cqh; overflow: hidden; background: #0c1630; }
+.pro-img { position: absolute; left: 0; right: 0; top: 4cqh; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; will-change: opacity, transform; -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
 #pro-open { opacity: 0; }
 .pro-caption {
   position: absolute; left: 24px; right: 24px; bottom: 96px; z-index: 2;
@@ -202,7 +202,7 @@ em { font-style: italic; background: linear-gradient(90deg, var(--teal), var(--c
 /* ---------- 1. why ---------- */
 #why { background: radial-gradient(120% 70% at 100% 0%, #0b2f6b 0%, var(--navy) 55%); }
 .why-body { padding: 26px 24px 12px; display: flex; flex-direction: column; gap: 16px; }
-.brandline { display: flex; justify-content: space-between; align-items: center; margin-bottom: 34px; }
+.brandline { display: flex; justify-content: space-between; align-items: center; margin-bottom: 26px; }
 .why-body h1 { font-size: 40px; line-height: 1.04; letter-spacing: -0.03em; font-weight: 700; margin-bottom: 6px; }
 .why-body p { font-size: 17px; color: #dbe5f5; }
 .why-foot { margin-top: auto; padding: 18px 24px 26px; display: flex; flex-direction: column; gap: 14px; }
@@ -269,3 +269,14 @@ em { font-style: italic; background: linear-gradient(90deg, var(--teal), var(--c
   #qr { width: 170px; height: 170px; padding: 14px; border-radius: 14px; background: var(--navy); border: 1px solid var(--line); }
   #qr svg { width: 100%; height: 100%; display: block; }
 }
+
+/* ---------- logo and photographs ---------- */
+.logo-word { height: 22px; width: auto; display: block; }
+.pro-card footer .logo-word { height: 18px; }
+.logo-stack { width: 210px; height: auto; display: block; }
+.logo-desk { width: 150px; height: auto; margin-bottom: 10px; }
+.why-sand {
+  display: block; width: calc(100% + 48px); margin: -26px -24px 6px; height: 190px; object-fit: cover; object-position: 50% 62%;
+  -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent);
+}
+.pro-card-wrap, .pro-tap { background: #0c1630; }

@@ -31,7 +31,6 @@ Prologue (kit photos, leadership mock only) > why > two tasks with reveals > pay
 Add `?from=kit` to the address to skip the prologue, as a recipient holding the real kit would.
 
 ## Still placeholders
-- All five images (three kit shots, the hand, the road).
-- The DesiCrew wordmark and the "20" (swap for the real logo files).
+- The images in `public/img` are generated for the mock. Real photographs replace them for launch.
 - The trivia lines.
 - The twentieth-year page, apart from the golden set section.

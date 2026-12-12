@@ -47,20 +47,20 @@ export const TASKS: Task[] = [
     kind: 'keypoints',
     id: 'hand',
     itemCode: 'DC-GS-20 / ITEM 01',
-    image: '/placeholders/hand.svg',
-    imageIsPlaceholder: true,
+    image: '/img/hand.jpg',
+    imageIsPlaceholder: false,
     instruction: 'Mark the five fingertips, then the wrist.',
     helper: 'Tap each point. Undo removes your last one.',
     classes: ['thumb', 'index', 'middle', 'ring', 'little', 'wrist'],
     truth: [
-      { x: 176, y: 557 },
-      { x: 276, y: 254 },
-      { x: 392, y: 196 },
-      { x: 503, y: 244 },
-      { x: 600, y: 353 },
-      { x: 400, y: 850 },
+      { x: 214, y: 494 },
+      { x: 331, y: 336 },
+      { x: 490, y: 246 },
+      { x: 583, y: 292 },
+      { x: 667, y: 408 },
+      { x: 428, y: 786 },
     ],
-    spread: [13, 12, 11, 12, 13, 46],
+    spread: [10, 10, 9, 10, 10, 40],
     revealHeading: 'Your points, with everyone else’s.',
     revealLine:
       'You just marked keypoints. A robot learns to use its hands from video of people’s hands at work, marked like this frame by frame.',
@@ -73,17 +73,17 @@ export const TASKS: Task[] = [
     kind: 'boxes',
     id: 'road',
     itemCode: 'DC-GS-20 / ITEM 02',
-    image: '/placeholders/road.svg',
-    imageIsPlaceholder: true,
+    image: '/img/road.jpg',
+    imageIsPlaceholder: false,
     instruction: 'Draw a box around every vehicle.',
     helper: 'Drag from one corner to the other. Undo removes your last box.',
     className: 'vehicle',
     truth: [
-      { box: { x: 250, y: 300, w: 300, h: 336 }, foundBy: 1 }, // bus
-      { box: { x: 96, y: 520, w: 160, h: 200 }, foundBy: 1 }, // auto-rickshaw
-      { box: { x: 438, y: 700, w: 96, h: 186 }, foundBy: 1 }, // two-wheeler
-      { box: { x: 628, y: 640, w: 82, h: 162 }, foundBy: 0.9 }, // two-wheeler
-      { box: { x: 550, y: 430, w: 122, h: 116 }, foundBy: 0.56 }, // car behind the bus
+      { box: { x: 143, y: 376, w: 158, h: 138 }, foundBy: 1 }, // bus
+      { box: { x: 342, y: 426, w: 121, h: 150 }, foundBy: 1 }, // auto-rickshaw
+      { box: { x: 505, y: 458, w: 180, h: 318 }, foundBy: 1 }, // near motorcycle
+      { box: { x: 90, y: 442, w: 43, h: 98 }, foundBy: 0.9 }, // far motorcycle
+      { box: { x: 296, y: 446, w: 30, h: 58 }, foundBy: 0.56 }, // car behind the bus
     ],
     revealHeading: 'Your boxes, with everyone else’s.',
     revealLine:
@@ -136,7 +136,7 @@ export function seedMarks(task: Task): SeedMarks {
     task.truth.forEach((t, i) => {
       // Spread "who found it" evenly so the count is stable: person p finds it if p/ANNOTATORS < foundBy.
       if (p / ANNOTATORS >= t.foundBy) return;
-      const j = 9;
+      const j = Math.min(9, Math.min(t.box.w, t.box.h) * 0.14);
       const x = t.box.x + wobble(r) * j;
       const y = t.box.y + wobble(r) * j;
       mine.push({

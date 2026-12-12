@@ -242,7 +242,7 @@ export function runTask(task: Task, index: number, total: number): Promise<TaskR
       const b = boxFrom(start, p);
       gDraft.replaceChildren();
       draft = null;
-      if (b.w > 28 && b.h > 28) boxes.push(b);
+      if (b.w > 14 && b.h > 14) boxes.push(b);
     } else if (points.length < task.classes.length) {
       points.push(p);
     }
