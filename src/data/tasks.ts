@@ -21,7 +21,6 @@ type Base = {
   revealHeading: string;
   revealLine: string;
   revealSecond: string;
-  trivia: string | null; // null = still to come from DesiCrew
   nextLabel: string;
 };
 
@@ -66,7 +65,6 @@ export const TASKS: Task[] = [
       'You just marked keypoints. A robot learns to use its hands from video of people’s hands at work, marked like this frame by frame.',
     revealSecond:
       'Look at the wrist. Nobody agrees exactly where a wrist starts. That is the kind of thing a golden set has to settle.',
-    trivia: null,
     nextLabel: 'Next',
   },
   {
@@ -90,7 +88,6 @@ export const TASKS: Task[] = [
       'You just drew bounding boxes. A car that drives itself learns to see from millions of these.',
     revealSecond:
       'Look at the car behind the bus. Not everyone boxed it. That is the kind of thing a golden set has to settle.',
-    trivia: null,
     nextLabel: 'See what you’ve made',
   },
 ];

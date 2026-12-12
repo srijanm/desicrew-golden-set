@@ -280,9 +280,6 @@ export function runTask(task: Task, index: number, total: number): Promise<TaskR
     $('#reveal-heading').textContent = task.revealHeading;
     $('#reveal-line').textContent = task.revealLine;
     $('#reveal-second').textContent = task.revealSecond;
-    const trivia = $('#reveal-trivia');
-    trivia.textContent = task.trivia ?? 'Trivia line to come from DesiCrew';
-    trivia.classList.toggle('pending', task.trivia === null);
     $('#next').textContent = task.nextLabel;
     $('#reveal').hidden = false;
   };

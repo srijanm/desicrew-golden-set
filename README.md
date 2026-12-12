@@ -27,10 +27,9 @@ The site tells search engines not to index it (robots.txt and a meta tag).
 Other people's marks are invented. Nothing is saved or sent.
 
 ## The journey
-Prologue (kit photos, leadership mock only) > why > two tasks with reveals > payoff > name > stand-in twentieth-year page.
+Prologue (kit photos) > why > two tasks with reveals > payoff > name > stand-in twentieth-year page.
 Add `?from=kit` to the address to skip the prologue, as a recipient holding the real kit would.
 
 ## Still placeholders
 - The images in `public/img` are generated for the mock. Real photographs replace them for launch.
-- The trivia lines.
 - The twentieth-year page, apart from the golden set section.
