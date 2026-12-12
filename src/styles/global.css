@@ -110,7 +110,7 @@ svg text, .tool-row, #mark-list, .sk, .mock-note { letter-spacing: 0; }
 #status-tag { padding: 3px 8px; border-radius: 4px; background: #1c2638; color: #c8d3e6; }
 #tool[data-state='revealed'] #status-tag { background: rgba(155, 211, 30, 0.16); color: var(--lime); }
 
-#tool-scroll { flex: 1; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; }
+#tool-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; }
 
 .task-head { padding: 12px 16px 10px; }
 #kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cyan); }
@@ -144,7 +144,8 @@ svg text, .tool-row, #mark-list, .sk, .mock-note { letter-spacing: 0; }
 .consensus-ring { fill: rgba(31, 195, 232, 0.12); stroke: var(--cyan); stroke-width: 2.5px; vector-effect: non-scaling-stroke; opacity: 0; animation: markIn 0.6s ease forwards; animation-delay: var(--d); }
 .consensus-tag { font-family: var(--mono); font-size: 22px; fill: var(--cyan); text-anchor: end; paint-order: stroke; stroke: #05080f; stroke-width: 6px; opacity: 0; animation: markIn 0.6s ease forwards; animation-delay: var(--d); }
 
-/* controls under the image */
+/* controls under the image. The wrapper is display: contents so the button row can stick to the bottom of the whole scroll area. */
+#work-controls { display: contents; }
 .tool-row {
   display: flex; align-items: center; gap: 8px; padding: 9px 14px;
   border-bottom: 1px solid #1c2638; background: #0d1422;
@@ -164,12 +165,16 @@ svg text, .tool-row, #mark-list, .sk, .mock-note { letter-spacing: 0; }
 #mark-list li { flex: none; padding: 4px 8px; border-radius: 5px; background: #141d2e; color: #c8d3e6; }
 #mark-list:empty::before { content: 'no marks yet'; color: #4c5c77; padding: 4px 0; }
 
-.work-buttons { display: flex; gap: 10px; padding: 6px 14px 16px; margin-top: auto; }
+/* Pinned to the bottom of the task screen so Done is always in reach, under a phone browser's toolbars too. */
+.work-buttons {
+  position: sticky; bottom: 0; z-index: 3; display: flex; gap: 10px; margin-top: auto;
+  padding: 10px 14px calc(16px + env(safe-area-inset-bottom)); background: #0a0f1a; border-top: 1px solid #1c2638;
+}
 .work-buttons .btn.ghost { flex: 0 0 104px; }
 .work-buttons .btn:not(.ghost) { flex: 1; }
 
 /* reveal text */
-#reveal { padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 10px; animation: markIn 0.6s ease 0.3s both; }
+#reveal { padding: 16px 18px calc(20px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px; animation: markIn 0.6s ease 0.3s both; }
 #reveal-stat { font-family: var(--mono); font-size: 11px; letter-spacing: 0.03em; color: var(--cyan); }
 #reveal-heading { font-size: 21px; font-weight: 650; }
 #reveal-line { font-size: 15.5px; color: var(--ink); }

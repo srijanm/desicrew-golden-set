@@ -18,18 +18,17 @@ function show(id: string) {
   document.querySelectorAll('.scroll-cue').forEach((c) => c.classList.remove('on'));
 }
 
-/* ---------- scroll cue: a nudge on screens that go on below the fold; it fades once the person scrolls ---------- */
+/* ---------- scroll cue: a nudge on screens that go on below the fold ----------
+ * It fades once the person scrolls themselves (swipe, wheel or keys). Programmatic scrolls,
+ * such as snapping or landing on the set, leave it alone. */
 function scrollCue(screenId: string) {
   const screen = $('#' + screenId);
   const cue = $('#cue-' + screenId);
-  let base = 0;
-  screen.addEventListener('scroll', () => {
-    if (Math.abs(screen.scrollTop - base) > 40) cue.classList.remove('on');
-  }, { passive: true });
-  return () => {
-    base = screen.scrollTop;
-    cue.classList.add('on');
-  };
+  const hide = () => cue.classList.remove('on');
+  screen.addEventListener('touchmove', hide, { passive: true });
+  screen.addEventListener('wheel', hide, { passive: true });
+  screen.addEventListener('keydown', hide);
+  return () => cue.classList.add('on');
 }
 
 /* ---------- prologue: the box opens as the person scrolls ---------- */
